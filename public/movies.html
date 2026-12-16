@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MoviePick</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body class="movies-page">
+
+    <header>
+        <h1>MoviePick</h1>
+
+        <nav>
+            <button onclick="window.location.href='index.html'">Home</button>
+            <button onclick="window.location.href='about.html'">About</button>
+            <button onclick="window.location.href='movies.html'">Movies</button>
+        </nav>
+    </header>
+
+    <label>Genre:</label>
+    <select id="genre">
+        <option value="28">Action</option>
+        <option value="35">Comedy</option>
+        <option value="27">Horror</option>
+        <option value="10749">Romance</option>
+    </select>
+
+    <label>Minimum Rating:</label>
+    <select id="rating">
+        <option value="5">5+</option>
+        <option value="6">6+</option>
+        <option value="7">7+</option>
+        <option value="8">8+</option>
+    </select>
+
+    <label>Release Year:</label>
+    <select id="year">
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+    </select>
+
+    <button class="find-button" onclick="getMovies()">Find Movies</button>
+
+<div id="movieList">
+        
+
+        <div class="swiper">
+
+            <div class="swiper-wrapper">
+        <!-- Movies will be added here by JavaScript -->
+            </div>
+
+            <div class="swiper-pagination"></div>
+
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+    </div>
+
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/movies.js"></script>
+
+
+
+    
+
+
+    <h2>My Favorites</h2>
+
+    <div id="favoriteList"></div>
+
+    
+
+
+</body>
+
+
+
+
+
+
+</html>
+
+
+

@@ -1,0 +1,197 @@
+
+/* General styling */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #222;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Navigation */
+
+header {
+    background-color: #151515;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav button {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 8px;
+}
+
+/* Home page */
+
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background-color: #222;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 40px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+/* About page */
+
+.about {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.about h2 {
+    color: #e63946;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about p {
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+/* Movies page */
+
+.movies-page {
+    background-color: #141414;
+    color: white;
+}
+
+label {
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+select {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #252525;
+    color: white;
+}
+
+/* Find Movies button */
+
+.find-button {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* Movie results */
+
+#movieList {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.swiper {
+    width: 100%;
+    padding: 20px 40px 70px;
+    box-sizing: border-box;
+}
+
+.swiper-slide {
+    text-align: center;
+    padding: 15px;
+    background-color: #242424;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.swiper-slide img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.swiper-slide h3 {
+    font-size: 18px;
+}
+
+.swiper-slide button {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e63946;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.swiper-pagination {
+    bottom: 10px !important;
+}
+
+/* My Favorites */
+
+#favoriteList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px;
+}
+
+#favoriteList > div {
+    width: 180px;
+    background-color: #242424;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#favoriteList img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#favoriteList h3 {
+    font-size: 16px;
+}
+
+#favoriteList button {
+    width: 100%;
+    padding: 10px;
+    background-color: #e63946;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
