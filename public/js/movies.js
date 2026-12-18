@@ -1,4 +1,6 @@
 async function getMovies() {
+
+
     const genre = document.getElementById("genre").value;
     const rating = document.getElementById("rating").value;
     const year = document.getElementById("year").value;
@@ -57,9 +59,9 @@ getMovies();
 
 
 
-function saveFavorite(id, title, poster, date, rating) {
+async function saveFavorite(id, title, poster, date, rating) {
 
-    fetch("/api/favorites")
+    await fetch("/api/favorites")
         .then(response => response.json())
         .then(favorites => {
 
@@ -107,6 +109,8 @@ function saveFavorite(id, title, poster, date, rating) {
  
 
 function getFavorites() {
+
+    
     fetch("/api/favorites")
         .then(response => response.json())
         .then(favorites => {
