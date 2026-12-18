@@ -121,11 +121,14 @@ select {
 
 .swiper {
     width: 100%;
-    padding: 20px 40px 70px;
+    height: 460px;
+    padding: 20px 40px 20px;
     box-sizing: border-box;
 }
 
 .swiper-slide {
+    height: 400px !important;
+    align-self: flex-start;
     text-align: center;
     padding: 15px;
     background-color: #242424;
@@ -154,9 +157,9 @@ select {
 }
 
 .swiper-pagination {
-    bottom: 10px !important;
+    position: relative !important;
+    margin-top: 10px;
 }
-
 /* My Favorites */
 
 #favoriteList {
