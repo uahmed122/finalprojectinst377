@@ -1,220 +1,104 @@
-# MoviePick Developer Manual
+# Developer Manual
 
-## 1. Introduction
+## 1. How to Install the Application
 
-MoviePick is a website that helps users find movies based on their interests. Users can choose a genre, minimum rating, and release year to find movies. They can also save movies to their favorites list and remove them whenever they want.
-
-This manual explains how future developers can set up MoviePick and continue working on it.
-
-## 2. Technologies Used
-
-MoviePick uses these technologies:
-
-- **HTML:** Creates the structure of the website.
-- **CSS:** Controls how the website looks.
-- **JavaScript:** Makes the website interactive.
-- **Node.js:** Runs the backend server.
-- **Express.js:** Handles requests between the frontend and backend.
-- **Supabase:** Stores favorite movies.
-- **TMDB API:** Provides movie information.
-- **Swiper.js:** Displays movies in a slider.
-- **SweetAlert2:** Shows popup messages.
-- **Vercel:** Hosts the website online.
-
-## 3. How to Install the Application
-
-To run MoviePick on your computer, you need Node.js and npm installed.
-
-Follow these steps:
-
-1. Clone the MoviePick GitHub repository.
-2. Open the project folder in VS Code.
-3. Open the terminal inside the project folder.
-4. Install the required packages:
+1. Download or clone the MoviePick GitHub repository.
+2. Open the project folder in the terminal.
+3. Install the required dependencies:
 
 ```bash
 npm install
 ```
 
-5. Create a file named `.env` in the main project folder.
-6. Add the following information:
+4. Create a `.env` file in the main project folder.
+5. Add the following environment variables:
 
-```text
+```env
 SUPABASE_URL=your_supabase_url
 SUPABASE_KEY=your_supabase_key
 TMDB_API_KEY=your_tmdb_api_key
 ```
 
-You need valid Supabase and TMDB credentials for the website to work.
+## 2. How to Run the Application
 
-## 4. How to Run the Application
-
-After installing the packages and setting up the `.env` file, start the server by running:
+1. Open the project folder in the terminal.
+2. Start the server:
 
 ```bash
 node index.js
 ```
 
-The server will run on port 3000.
-
-Open your browser and visit:
+3. Open a browser and go to:
 
 ```text
 http://localhost:3000
 ```
 
-To stop the server, press `Control + C` in the terminal.
+4. To stop the server, press `Ctrl + C` in the terminal.
 
-## 5. Database Information
+## 3. API Routes
 
-MoviePick uses Supabase to store favorite movies.
+### GET /api/movies
 
-The database has a table called `favorites`.
+Gets movies from the TMDB API.
 
-The table contains these columns:
+It uses these query parameters:
 
-| Column | Purpose |
-|---|---|
-| id | Gives each favorite a unique ID |
-| movie_id | Stores the TMDB movie ID |
-| title | Stores the movie title |
-| poster_path | Stores the movie poster location |
-| release_date | Stores the movie release date |
-| rating | Stores the movie rating |
-| created_at | Stores when the movie was added |
+- `genre`: Filters movies by genre.
+- `rating`: Sets the minimum movie rating.
+- `year`: Filters movies by release year.
 
-Supabase allows MoviePick to save, display, and remove favorite movies.
-
-## 6. API Routes
-
-MoviePick has four backend API routes.
-
-### 1. GET /api/movies
-
-Gets movie information from the TMDB API.
-
-It uses three filters:
-
-- Genre
-- Minimum rating
-- Release year
-
-Example:
-
-```text
-/api/movies?genre=28&rating=7&year=2024
-```
-
-### 2. GET /api/favorites
+### GET /api/favorites
 
 Gets all saved favorite movies from the Supabase database.
 
-### 3. POST /api/favorites
+### POST /api/favorites
 
-Saves a movie to the Supabase database.
+Adds a movie to the favorites database.
 
-It stores the movie ID, title, poster, release date, and rating.
+It uses these fields:
 
-### 4. DELETE /api/favorites/:id
+- `movie_id`
+- `title`
+- `poster_path`
+- `release_date`
+- `rating`
 
-Removes a movie from the favorites table using its unique ID.
+### DELETE /api/favorites/:id
 
-Example:
+Removes a saved movie from the favorites database using its ID.
 
-```text
-/api/favorites/1
-```
+## 4. Frontend JavaScript Files
 
-## 7. Frontend JavaScript Files
+- `home.js`: Handles the Home page features.
+- `about.js`: Handles the About page features.
+- `movies.js`: Handles movie searches and favorites.
 
-The JavaScript files are inside `public/js/`.
+## 5. How to Test the Application
 
-- `home.js`: Contains JavaScript for the Home page.
-- `about.js`: Contains JavaScript for the About page.
-- `movies.js`: Handles movie searches, recommendations, and favorites.
+The project does not have automated tests. The features can be tested manually.
 
-The frontend uses Fetch API calls to get and send information through the backend.
-
-## 8. Known Issues
-
-MoviePick's main features have been tested. However, there are a few things future developers should know:
-
-- Movie information depends on the TMDB API working correctly.
-- The website needs an internet connection.
-- Supabase and TMDB credentials must be set up correctly.
-- The movie filters currently have a limited number of genres and years.
-
-## 9. Future Improvements
-
-There are several ways MoviePick could be improved in the future:
-
-- Add more movie genres.
-- Add more release years.
-- Give users more ways to filter movies.
-- Show more information about each movie.
-- Improve the website for mobile devices.
-- Add user accounts so everyone can have their own favorites list.
-
-## 10. How to Test the Application
-
-Future developers can test MoviePick by following these steps:
-
-1. Open the Home page.
-2. Visit the About page.
+1. Open the Home page and check that the page loads.
+2. Open the About page and check that the content appears.
 3. Open the Movies page.
-4. Choose a genre, minimum rating, and release year.
-5. Click Find Movies and check the results.
+4. Select a genre, rating, and year.
+5. Click the Find Movies button and check that movies appear.
 6. Add a movie to favorites.
-7. Try adding the same movie again to test duplicate prevention.
-8. Remove a movie from favorites.
-9. Refresh the page to make sure the changes were saved.
+7. Check that the movie appears in the favorites section.
+8. Try adding the same movie again.
+9. Remove a movie from favorites and check that it disappears.
 
-MoviePick does not currently have automated tests. These steps can be used to test the main features manually.
+## 6. Known Issues
 
-## 11. Project Folder Structure
+- Movie results depend on the TMDB API.
+- An internet connection is required.
+- The application needs the correct API keys to work.
+- The available genres and release years are limited to the options on the Movies page.
 
-The project files are organized like this:
+## 7. Future Improvements
 
-```text
-finalprojectinst377/
-│
-├── public/
-│   ├── index.html
-│   ├── about.html
-│   ├── movies.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       ├── home.js
-│       ├── about.js
-│       └── movies.js
-│
-├── index.js
-├── package.json
-├── package-lock.json
-├── vercel.json
-├── .gitignore
-└── docs/
-    └── DeveloperManual.md
-```
-
-The `.env` file stores private information and should not be uploaded to GitHub.
-
-## 12. Deployment
-
-MoviePick is set up to be deployed using Vercel.
-
-To deploy the website:
-
-1. Connect the GitHub repository to Vercel.
-2. Add the required environment variables to Vercel.
-3. Deploy the project.
-4. Open the live website and test its features.
-
-The required environment variables are:
-
-- `SUPABASE_URL`
-- `SUPABASE_KEY`
-- `TMDB_API_KEY`
-
-These keys should be kept private.
+- Add more movie genres and release years.
+- Add more search filters.
+- Show more information about each movie.
+- Improve the mobile layout.
+- Add user accounts so users can have their own favorites.
